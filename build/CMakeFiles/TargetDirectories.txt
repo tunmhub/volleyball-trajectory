@@ -1,0 +1,3 @@
+D:/VSCode_OpenCV_Demo/build/CMakeFiles/VSCode_OpenCV_Demo.dir
+D:/VSCode_OpenCV_Demo/build/CMakeFiles/ALL_BUILD.dir
+D:/VSCode_OpenCV_Demo/build/CMakeFiles/ZERO_CHECK.dir

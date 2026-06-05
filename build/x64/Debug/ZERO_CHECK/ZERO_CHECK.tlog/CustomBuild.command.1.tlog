@@ -1,0 +1,10 @@
+^D:\VSCODE_OPENCV_DEMO\BUILD\CMAKEFILES\0D14540A1957E9EBA34C3D6F6265B8A1\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/VSCode_OpenCV_Demo -BD:/VSCode_OpenCV_Demo/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/VSCode_OpenCV_Demo/build/VSCode_OpenCV_Demo.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
