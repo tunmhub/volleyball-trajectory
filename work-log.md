@@ -53,3 +53,90 @@
 - 最终拟合方程：y = -0.001707·x² + 2.000513·x + 100.516423
 
 ---
+
+## 2026-06-06
+
+### 创建一键编译脚本 `run_cpp.ps1`
+
+**背景**：在 PowerShell 中直接运行 `cmake` 命令会报错（找不到命令），且编译后的程序必须在项目根目录运行才能找到 `trajectory_video.txt`。
+
+**解决方案**：创建 PowerShell 脚本 `run_cpp.ps1`，自动完成三步操作：
+
+```powershell
+# run_cpp.ps1 内容
+$CMAKE = "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+$PROJECT_DIR = "D:\VSCode_OpenCV_Demo"
+
+Set-Location $PROJECT_DIR                          # 自动切回项目根目录
+& $CMAKE -B build -S .                             # 配置 CMake
+& $CMAKE --build build --config Debug              # 编译
+& ".\build\Debug\VSCode_OpenCV_Demo.exe"           # 运行
+```
+
+**使用方式**：在 PowerShell 中运行 `.\run_cpp.ps1`，一键完成配置、编译、运行。
+
+---
+
+### 创建 `demo` 分支用于课堂演示
+
+**需求**：需要在老师面前演示完整流程（识别→拟合→画图），但不想丢失之前的数据和结果。
+
+**操作步骤**：
+
+```bash
+# 1. 创建并切换到 demo 分支
+git checkout -b demo
+
+# 2. 清理所有编译产物和输出文件，只保留源代码
+rm -rf build
+rm -f trajectory_video.txt params.txt plot_result.png final_frame.jpg
+
+# 3. 提交干净状态
+git add -A
+git commit -m "Demo branch: clean state for presentation"
+```
+
+**分支结构**：
+- `master` — 包含所有数据和结果（初始提交 `1c29b7f`）
+- `demo` — 干净状态，只有源代码，用于演示
+
+**恢复方式**：
+```bash
+# 从 master 恢复某个文件
+git checkout master -- trajectory_video.txt
+
+# 切回 master 分支
+git checkout master
+```
+
+**演示流程**（在 demo 分支上）：
+1. `python extract_trajectory.py` — 提取轨迹
+2. `.\run_cpp.ps1` — 编译运行拟合程序
+3. `python draw_result.py` — 生成可视化图表
+
+---
+
+## 2026-06-06（续）
+
+### 工作摘要
+- 将项目推送到 GitHub，创建公开仓库 `volleyball-trajectory`
+- 推送两个分支：`master`（完整数据）和 `demo`（干净演示版本）
+
+### 仓库信息
+- **地址**：https://github.com/tunmhub/volleyball-trajectory
+- **可见性**：公开
+- **分支**：
+  - `master` — 包含所有数据和结果（轨迹文件、拟合参数、图表等）
+  - `demo` — 干净状态，只有源代码，用于课堂演示
+
+### 操作命令
+```bash
+# 克隆仓库
+git clone https://github.com/tunmhub/volleyball-trajectory.git
+
+# 切换分支
+git checkout master   # 查看完整数据
+git checkout demo     # 演示用干净版本
+```
+
+---

@@ -1,0 +1,17 @@
+# 编译产物
+build/
+
+# 运行产生的数据文件
+trajectory_video.txt
+params.txt
+plot_result.png
+final_frame.jpg
+plot_result_old.png
+final_frame_old.jpg
+
+# Python
+__pycache__/
+*.pyc
+
+# YOLOv8 模型文件
+*.pt
